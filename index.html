@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+    <title>Our Date ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffe6e6;
+            font-family:
+                'Segoe UI',
+                Tahoma,
+                Geneva,
+                Verdana,
+                sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.15);
+        }
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+        p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        button {
+            border: none;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+        #noBtn {
+            background: #6c757d;
+            color: white;
+            position: absolute;
+        }
+        .buttons {
+            position: relative;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 2px solid #ffd1d9;
+            font-size: 16px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        .nextBtn {
+            width: 100%;
+            background: #ff4d6d;
+            color: white;
+        }
+        /* غذاها */
+        .foods {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .food {
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .food:hover {
+            transform: scale(1.03);
+        }
+        .food.selected {
+            border-color: #ff4d6d;
+            background: #fff0f3;
+        }
+        .food img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .food h3 {
+            margin-top: 8px;
+            color: #555;
+            font-size: 15px;
+        }
+        /* صفحه نهایی */
+        .heart {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: beat 1s infinite;
+        }
+        @keyframes beat {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        .result {
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <!-- مرحله 1 -->
+    <div
+        class="container"
+        id="step1">
+        <h1>
+            Do you love me? ❤️
+        </h1>
+        <p>
+            فقط یک سوال ساده...
+            جواب درست را انتخاب کن 😏
+        </p>
+        <div class="buttons">
+            <button
+                id="yesBtn"
+                onclick="showStep2()">
+                Yes ❤️
+            </button>
+            <button
+                id="noBtn"
+                onmouseover="teleportButton()"
+                onclick="teleportButton()">
+                No 😐
+            </button>
+        </div>
+    </div>
+    <!-- مرحله 2 -->
+    <div
+        class="container hidden"
+        id="step2">
+        <h1>
+            Our Date 📅
+        </h1>
+        <p>
+            تاریخ و ساعت قرارمان را انتخاب کن ❤️
+        </p>
+        <label>
+            Date 📅
+        </label>
+        <input
+            type="date"
+            id="date">
+        <label>
+            Time ⏰
+        </label>
+        <input
+            type="time"
+            id="time">
+        <button
+            class="nextBtn"
+            onclick="showStep3()">
+            Continue ➜
+        </button>
+    </div>
+    <!-- مرحله 3 -->
+    <div
+        class="container hidden"
+        id="step3">
+        <h1>
+            What should we eat? 🍕
+        </h1>
+        <p>
+            غذای مورد علاقه‌ات را انتخاب کن ❤️
+        </p>
+        <div class="foods">
+            <div
+                class="food"
+                onclick="selectFood(this, 'Coffee ☕')">
+                <img
+                    src="Images/coffie.jpg"
+                    alt="Coffee">
+                <h3>
+                    Coffee ☕
+                </h3>
+            </div>
+            <div
+                class="food"
+                onclick="selectFood(this, 'Pizza 🍕')">
+                <img
+                    src="Images/pizza.jpg"
+                    alt="Pizza">
+                <h3>
+                    Pizza 🍕
+                </h3>
+            </div>
+            <div
+                class="food"
+                onclick="selectFood(this, 'Cake 🍰')">
+                <img
+                    src="Images/cake.jpg"
+                    alt="Cake">
+                <h3>
+                    Cake 🍰
+                </h3>
+            </div>
+        </div>
+        <button
+            class="nextBtn"
+            onclick="showFinal()">
+            Finish ❤️
+        </button>
+    </div>
+    <!-- مرحله 4 -->
+    <div
+        class="container hidden"
+        id="step4">
+        <div class="heart">
+            ❤️
+        </div>
+        <h1>
+            Our Date Is Ready! 🥰
+        </h1>
+        <div class="result">
+            📅 Date:
+            <span id="resultDate"></span>
+            <br>
+            ⏰ Time:
+            <span id="resultTime"></span>
+            <br>
+            🍽️ Food:
+            <span id="resultFood"></span>
+        </div>
+        <p>
+            بی‌صبرانه منتظرم ببینمت ❤️
+        </p>
+        <button
+            class="nextBtn"
+            onclick="alert('See you soon! ❤️🥰')">
+            See You Soon 💕
+        </button>
+    </div>
+    <script>
+        // غذای انتخاب شده
+        let selectedFood = "";
+        // رفتن از مرحله 1 به مرحله 2
+        function showStep2() {
+            document
+                .getElementById("step1")
+                .classList.add("hidden");
+            document
+                .getElementById("step2")
+                .classList.remove("hidden");
+        }
+        // رفتن از مرحله 2 به مرحله 3
+        function showStep3() {
+            const date =
+                document
+                .getElementById("date")
+                .value;
+            const time =
+                document
+                .getElementById("time")
+                .value;
+            if (
+                date === "" ||
+                time === ""
+            ) {
+                alert(
+                    "لطفاً تاریخ و ساعت را انتخاب کن ❤️"
+                );
+                return;
+            }
+            document
+                .getElementById("step2")
+                .classList.add("hidden");
+            document
+                .getElementById("step3")
+                .classList.remove("hidden");
+        }
+        // انتخاب غذا
+        function selectFood(
+            element,
+            foodName
+        ) {
+            const foods =
+                document.querySelectorAll(
+                    ".food"
+                );
+            foods.forEach(
+                function(food) {
+                    food.classList.remove(
+                        "selected"
+                    );
+                }
+            );
+            element.classList.add(
+                "selected"
+            );
+            selectedFood = foodName;
+        }
+        // رفتن به صفحه نهایی
+        function showFinal() {
+            if (
+                selectedFood === ""
+            ) {
+                alert(
+                    "لطفاً یک غذا انتخاب کن ❤️"
+                );
+                return;
+            }
+            const date =
+                document
+                .getElementById("date")
+                .value;
+            const time =
+                document
+                .getElementById("time")
+                .value;
+            document
+                .getElementById("resultDate")
+                .textContent = date;
+            document
+                .getElementById("resultTime")
+                .textContent = time;
+            document
+                .getElementById("resultFood")
+                .textContent =
+                selectedFood;
+            document
+                .getElementById("step3")
+                .classList.add("hidden");
+            document
+                .getElementById("step4")
+                .classList.remove("hidden");
+        }
+        // فرار کردن دکمه No
+        function teleportButton() {
+            const noBtn =
+                document
+                .getElementById("noBtn");
+            const maxX =
+                window.innerWidth -
+                noBtn.offsetWidth -
+                40;
+            const maxY =
+                window.innerHeight -
+                noBtn.offsetHeight -
+                40;
+            const randomX =
+                Math.max(
+                    20,
+                    Math.floor(
+                        Math.random() *
+                        maxX
+                    )
+                );
+            const randomY =
+                Math.max(
+                    20,
+                    Math.floor(
+                        Math.random() *
+                        maxY
+                    )
+                );
+            noBtn.style.position =
+                "fixed";
+            noBtn.style.left =
+                randomX + "px";
+            noBtn.style.top =
+                randomY + "px";
+        }
+    </script>
+</body>
+</html>
